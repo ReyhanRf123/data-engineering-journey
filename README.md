@@ -16,7 +16,7 @@ I am an Informatics student preparing to graduate in 2027. This repository docum
 
 | Stage | Topics | Status |
 |---|---|---|
-| 1 | Python fundamentals and programming practice | Not started |
+| 1 | Python fundamentals and programming practice | In progress |
 | 2 | SQL and PostgreSQL | Not started |
 | 3 | Pandas, APIs, and ETL fundamentals | Not started |
 | 4 | Data modeling and data warehousing | Not started |
@@ -25,6 +25,8 @@ I am an Informatics student preparing to graduate in 2027. This repository docum
 | 7 | Docker, Linux, and cloud fundamentals | Not started |
 | 8 | End-to-end portfolio project | Not started |
 | 9 | Interview preparation and job applications | Not started |
+
+Python fundamentals covered so far: variables, data types, operators, conditionals, loops, lists, tuples, sets, dictionaries, nested records, and JSON basics.
 
 I will update these statuses as I complete each stage.
 
