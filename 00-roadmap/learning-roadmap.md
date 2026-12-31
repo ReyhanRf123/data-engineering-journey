@@ -3,12 +3,14 @@
 Target: build job-ready foundations and a demonstrable end-to-end project while preparing to graduate in 2027.
 
 ## Stage 1 — Python
-- Variables, data types, operators, conditionals, loops, and functions
-- Lists, tuples, dictionaries, sets, and comprehensions
-- Modules, packages, exceptions, and file handling
-- Virtual environments and basic testing
+- [x] Variables, data types, and operators
+- [x] Conditional statements and loops
+- [x] Lists, tuples, dictionaries, sets, and nested structures
+- [ ] Functions and comprehensions
+- [ ] Modules, packages, exceptions, and file handling
+- [ ] Virtual environments and basic testing
 
-**Status:** Not started
+**Status:** In progress — fundamentals and core data structures completed.
 
 ## Stage 2 — SQL and PostgreSQL
 - SELECT, filtering, sorting, and aggregation
@@ -75,8 +77,8 @@ Build a flood-detection data pipeline that ingests structured YOLOv11 detection 
 
 ## Progress Log
 
-Add dated entries when a meaningful topic or milestone is completed.
-
 | Date | Milestone | Evidence / Notes |
 |---|---|---|
-| — | Learning repository created | Initial roadmap |
+| 2026-12-31 | Python fundamentals | Completed practice on variables, types, arithmetic operators, and f-strings. |
+| 2026-12-31 | Python conditionals and loops | Practiced conditions, filtering, transaction validation, and batch iteration. |
+| 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |
