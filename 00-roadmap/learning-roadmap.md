@@ -8,10 +8,12 @@ Target: build job-ready foundations and a demonstrable end-to-end project while 
 - [x] Lists, tuples, dictionaries, sets, and nested structures
 - [x] Functions and reusable transformations
 - [ ] Comprehensions
-- [ ] Modules, packages, exceptions, and file handling
-- [ ] Virtual environments and basic testing
+- [x] Modules, packages, and exception handling (concepts and single-file practice)
+- [ ] Creating and importing custom modules in a multi-file project
+- [ ] File handling, CSV/JSON files, and basic testing
+- [ ] Virtual environments
 
-**Status:** In progress — fundamentals, core data structures, and basic functions completed.
+**Status:** In progress — Python fundamentals, data structures, functions, module concepts, and exception handling practiced.
 
 ## Stage 2 — SQL and PostgreSQL
 - SELECT, filtering, sorting, and aggregation
@@ -82,4 +84,6 @@ Build a flood-detection data pipeline that ingests structured YOLOv11 detection 
 |---|---|---|
 | 2026-12-31 | Python fundamentals | Completed practice on variables, types, arithmetic operators, and f-strings. |
 | 2026-12-31 | Python conditionals and loops | Practiced conditions, filtering, transaction validation, and batch iteration. |
-| 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |\n| 2027-01-01 | Python functions | Practiced parameters, return values, default arguments, validation functions, and a basic ETL workflow. |
+| 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |
+| 2027-01-01 | Python functions | Practiced parameters, return values, default arguments, validation functions, and a basic ETL workflow. |
+| 2027-01-01 | Python modules and exceptions | Practiced built-in modules, exception handling, transaction validation, and a basic ETL flow with error handling. |
