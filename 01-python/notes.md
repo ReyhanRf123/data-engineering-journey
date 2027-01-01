@@ -283,9 +283,110 @@ Python `dict` maps to JSON object, Python `list` maps to JSON array, and Python 
 - Use `dict.get()` when a key may be missing.
 - Validate assumptions about incoming data instead of assuming every record is complete and valid.
 
+## Lesson 4 — Python Functions
+
+Functions package a reusable task behind a name. They help split a data workflow into smaller, testable steps.
+
+### Define and call a function
+
+```python
+def greet_user(name):
+    print(f"Hello, {name}!")
+
+greet_user("Example")
+```
+
+- `def` defines a function.
+- A parameter is the name in the function definition.
+- An argument is the value supplied when calling the function.
+
+### Return values vs. printing
+
+```python
+def calculate_total(values):
+    return sum(values)
+
+total = calculate_total([100, 200, 300])
+print(total)
+```
+
+`print()` displays a value; `return` sends a value back to the caller so later steps can use it. A function without an explicit return value returns `None`.
+
+### Default parameters
+
+```python
+def count_high_records(data, threshold=1000):
+    count = 0
+    for value in data:
+        if value >= threshold:
+            count += 1
+    return count
+```
+
+The default threshold is used when the caller does not supply one.
+
+### Multiple return values
+
+```python
+def validate_transactions(data):
+    valid = []
+    invalid = []
+
+    for amount in data:
+        if amount > 0:
+            valid.append(amount)
+        else:
+            invalid.append(amount)
+
+    return valid, invalid
+
+valid_rows, invalid_rows = validate_transactions([100, -5, 0, 250])
+```
+
+Python returns these as a tuple, which can be unpacked into separate variables.
+
+### Scope
+
+Variables assigned inside a function are normally local to that function. Functions can read global variables, but passing inputs as parameters and returning results usually makes code easier to test and reason about.
+
+### Small ETL workflow
+
+```python
+def extract_data(response):
+    return response
+
+def transform_data(records):
+    return [record for record in records if record["age"] >= 18]
+
+def load_data(records):
+    for record in records:
+        print(record)
+
+extracted = extract_data(api_response)
+transformed = transform_data(extracted)
+load_data(transformed)
+```
+
+In a real pipeline, Load commonly writes to a database, warehouse, or object storage. Printing is only a simple demonstration.
+
+### Practice completed
+
+- Wrote a function to calculate a square.
+- Built reusable total, average, and threshold-count functions.
+- Split valid and invalid transactions and returned both collections.
+- Practiced an Extract → Transform → Load workflow on API-like records.
+
+### Lessons learned and review notes
+
+- Use `return` when later code needs the result; use `print` to display information.
+- Guard average calculations against empty collections.
+- A counter is more memory-efficient than building a temporary list when only the number of matching records is needed.
+- Keep ETL stages distinct: Load should consume transformed data rather than repeat the transformation.
+- Pass data through function parameters instead of relying unnecessarily on global variables.
+
 ## Next topics
 
-- [ ] Functions and reusable transformations
 - [ ] Exception handling
+- [ ] Reading and writing files
 - [ ] Reading and writing files
 - [ ] CSV and JSON file processing
