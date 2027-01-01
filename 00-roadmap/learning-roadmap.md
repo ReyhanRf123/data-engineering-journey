@@ -6,11 +6,12 @@ Target: build job-ready foundations and a demonstrable end-to-end project while 
 - [x] Variables, data types, and operators
 - [x] Conditional statements and loops
 - [x] Lists, tuples, dictionaries, sets, and nested structures
-- [ ] Functions and comprehensions
+- [x] Functions and reusable transformations
+- [ ] Comprehensions
 - [ ] Modules, packages, exceptions, and file handling
 - [ ] Virtual environments and basic testing
 
-**Status:** In progress — fundamentals and core data structures completed.
+**Status:** In progress — fundamentals, core data structures, and basic functions completed.
 
 ## Stage 2 — SQL and PostgreSQL
 - SELECT, filtering, sorting, and aggregation
@@ -81,4 +82,4 @@ Build a flood-detection data pipeline that ingests structured YOLOv11 detection 
 |---|---|---|
 | 2026-12-31 | Python fundamentals | Completed practice on variables, types, arithmetic operators, and f-strings. |
 | 2026-12-31 | Python conditionals and loops | Practiced conditions, filtering, transaction validation, and batch iteration. |
-| 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |
+| 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |\n| 2027-01-01 | Python functions | Practiced parameters, return values, default arguments, validation functions, and a basic ETL workflow. |
