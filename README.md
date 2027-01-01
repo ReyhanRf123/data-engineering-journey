@@ -26,7 +26,7 @@ I am an Informatics student preparing to graduate in 2027. This repository docum
 | 8 | End-to-end portfolio project | Not started |
 | 9 | Interview preparation and job applications | Not started |
 
-Python topics covered so far: variables, data types, operators, conditionals, loops, lists, tuples, sets, dictionaries, nested records, JSON basics, and reusable functions.
+Python topics covered so far: variables, data types, operators, conditionals, loops, lists, tuples, sets, dictionaries, nested records, JSON basics, reusable functions, built-in modules, and exception handling for data validation.
 
 I will update these statuses as I complete each stage.
 
@@ -49,7 +49,7 @@ The planned data engineering focus is to:
 
 ## Repository Structure
 
-```text
+~~~text
 data-engineering-journey/
 ├── README.md
 ├── 00-roadmap/
@@ -60,7 +60,7 @@ data-engineering-journey/
 │   └── exercises/
 └── projects/
     └── flood-detection-data-pipeline/
-```
+~~~
 
 ## How I Study
 
