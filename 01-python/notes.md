@@ -390,3 +390,90 @@ In a real pipeline, Load commonly writes to a database, warehouse, or object sto
 - [ ] Reading and writing files
 - [ ] Reading and writing files
 - [ ] CSV and JSON file processing
+
+
+## Lesson 5 — Modules, Packages, and Exceptions
+
+### Modules
+A module is a Python file containing reusable functions, variables, or classes. Import a module with import calculations, call a function with calculations.calculate_total(data), or import one function with from calculations import calculate_total. Built-in modules used in Python include math, datetime, and json.
+
+### Packages
+A package organizes related modules in directories. A pipeline can separate extraction, transformation, and loading code into modules such as extraction/extract.py, transformation/transform.py, and loading/load.py. Traditional packages commonly include __init__.py; modern Python also supports namespace packages without it.
+
+### Exception handling
+- try: code that may raise an exception.
+- except: handle a specific expected exception.
+- else: runs when try completes without an exception.
+- finally: runs whether or not an exception occurred.
+- ValueError: invalid value format, such as converting "invalid" to a number.
+- TypeError: inappropriate type, such as converting None to float.
+- KeyError: a required dictionary key is missing.
+- ZeroDivisionError: division by zero.
+
+Prefer catching specific exceptions rather than using a bare except.
+
+### Data validation in ETL
+Validate incoming records and separate valid and invalid records. Store the result of type conversion; calling float(value) without assigning its result does not change the original value.
+
+Example:
+
+~~~python
+valid_transactions = []
+invalid_transactions = []
+
+for transaction in transactions:
+    try:
+        amount = float(transaction["amount"])
+        valid_transactions.append({
+            "id": transaction["id"],
+            "amount": amount
+        })
+    except (ValueError, TypeError, KeyError):
+        invalid_transactions.append(transaction)
+~~~
+
+Creating a new normalized record can preserve the original source record. Keeping invalid records available makes them easier to inspect, log, or reprocess.
+
+### Multiple return values in transformations
+A transformation function can return both valid and invalid records:
+
+~~~python
+def transform_data(data):
+    valid_data = []
+    invalid_data = []
+
+    for transaction in data:
+        try:
+            amount = float(transaction["amount"])
+            valid_data.append({
+                "id": transaction["id"],
+                "amount": amount
+            })
+        except (ValueError, TypeError, KeyError):
+            invalid_data.append(transaction)
+
+    return valid_data, invalid_data
+
+valid_data, invalid_data = transform_data(api_response)
+~~~
+
+### Practice completed
+- Used the math module for square root, ceiling, and floor.
+- Handled invalid numeric input and division by zero with try, except, else, and finally.
+- Validated transaction amounts and separated valid and invalid records.
+- Built a basic Extract → Transform → Load flow with functions and exception handling.
+
+### Lessons learned
+- Store converted values; validation alone does not normalize the source value.
+- Catch ValueError and TypeError when incoming values may be malformed or None.
+- Consider KeyError when required dictionary fields may be missing.
+- Return invalid records as well as valid records so they can be inspected.
+- Keep raw source records unchanged when preserving source data matters.
+- Creating and importing a custom module was introduced conceptually; hands-on multi-file practice remains a future exercise.
+
+## Next topics
+- [ ] Comprehensions
+- [ ] Creating and importing custom modules in a multi-file project
+- [ ] File handling (reading and writing files)
+- [ ] CSV and JSON file processing
+- [ ] Virtual environments and basic testing
