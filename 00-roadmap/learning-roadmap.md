@@ -7,14 +7,14 @@ Target: build job-ready foundations and a demonstrable end-to-end project while 
 - [x] Conditional statements and loops
 - [x] Lists, tuples, dictionaries, sets, and nested structures
 - [x] Functions and reusable transformations
-- [ ] Comprehensions
+- [x] List, dictionary, and set comprehensions; generator expressions
 - [x] Modules, packages, and exception handling (concepts and single-file practice)
 - [ ] Creating and importing custom modules in a multi-file project
 - [x] File handling and CSV/JSON file processing
 - [ ] Basic testing
 - [ ] Virtual environments
 
-**Status:** In progress — Python fundamentals, data structures, functions, module concepts, exception handling, and file-based CSV/JSON ETL practiced.
+**Status:** In progress — Python fundamentals, data structures, functions, module concepts, exception handling, file-based CSV/JSON ETL, and comprehensions practiced.
 
 ## Stage 2 — SQL and PostgreSQL
 - SELECT, filtering, sorting, and aggregation
@@ -87,4 +87,6 @@ Build a flood-detection data pipeline that ingests structured YOLOv11 detection 
 | 2026-12-31 | Python conditionals and loops | Practiced conditions, filtering, transaction validation, and batch iteration. |
 | 2026-12-31 | Python core data structures | Practiced lists, sets, dictionaries, nested API-like records, and JSON basics. |
 | 2027-01-01 | Python functions | Practiced parameters, return values, default arguments, validation functions, and a basic ETL workflow. |
-| 2027-01-01 | Python modules and exceptions | Practiced built-in modules, exception handling, transaction validation, and a basic ETL flow with error handling. |\n| 2027-01-02 | Python file handling | Practiced TXT read/write, CSV processing, JSON read/write, and a CSV-to-JSON ETL pipeline with valid/invalid record separation. |
+| 2027-01-01 | Python modules and exceptions | Practiced built-in modules, exception handling, transaction validation, and a basic ETL flow with error handling. |
+| 2027-01-02 | Python file handling | Practiced TXT read/write, CSV processing, JSON read/write, and a CSV-to-JSON ETL pipeline with valid/invalid record separation. |
+| 2027-01-02 | Python comprehensions | Practiced list, dictionary, and set comprehensions, generator expressions, and data transformation on structured records. |
