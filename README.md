@@ -26,7 +26,7 @@ I am an Informatics student preparing to graduate in 2027. This repository docum
 | 8 | End-to-end portfolio project | Not started |
 | 9 | Interview preparation and job applications | Not started |
 
-Python topics covered so far: variables, data types, operators, conditionals, loops, lists, tuples, sets, dictionaries, nested records, reusable functions, built-in modules, exception handling, TXT/CSV/JSON file handling, and a basic file-based ETL pipeline.
+Python topics covered so far: variables, data types, operators, conditionals, loops, lists, tuples, sets, dictionaries, nested records, reusable functions, built-in modules, exception handling, TXT/CSV/JSON file handling, a basic file-based ETL pipeline, list/dictionary/set comprehensions, and generator expressions.
 
 I will update these statuses as I complete each stage.
 
