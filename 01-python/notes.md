@@ -11,9 +11,14 @@ This file contains concise notes from completed lessons. Examples use generic da
 - [x] Lists, tuples, sets, and dictionaries
 - [x] Nested data structures and JSON basics
 - [x] Functions
-- [x] Modules and packages
-- [x] Exceptions and file handling
-- [ ] Virtual environments and testing
+- [x] Modules and packages (concepts and built-in modules)
+- [x] Exception handling
+- [x] File handling: TXT, CSV, and JSON
+- [x] List, dictionary, and set comprehensions
+- [x] Generator expressions
+- [ ] Custom modules in a multi-file project
+- [ ] Virtual environments
+- [ ] Basic testing
 
 ---
 
@@ -468,9 +473,116 @@ valid_data, invalid_data = transform_data(api_response)
 - Keep raw source records unchanged when preserving source data matters.
 - Creating and importing a custom module was introduced conceptually; hands-on multi-file practice remains a future exercise.
 
+## Lesson 6 — Python File Handling
+
+### Working with text files
+Use `with open(path, mode, encoding="utf-8")` to read or write files. The context manager closes the file automatically, including when an exception occurs.
+
+- `"r"`: read an existing file.
+- `"w"`: write and overwrite a file.
+- `"a"`: append to a file.
+- `"x"`: create a new file and fail if it already exists.
+
+### CSV processing
+Use Python's `csv` module for CSV files. `csv.DictReader` reads each row as a dictionary, while `csv.DictWriter` writes dictionaries using specified field names. CSV values are read as strings by default, so convert numeric fields before calculations.
+
+```python
+import csv
+
+with open("transactions.csv", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    rows = list(reader)
+
+total = sum(float(row["amount"]) for row in rows)
+print(total)
+```
+
+### JSON files
+- `json.load(file)`: read JSON from an open file.
+- `json.loads(text)`: parse a JSON string.
+- `json.dump(data, file, indent=2)`: write Python data to a JSON file.
+- `json.dumps(data, indent=2)`: serialize Python data into a JSON string.
+
+### Mini CSV-to-JSON ETL
+A basic file pipeline can:
+1. Extract rows with `csv.DictReader`.
+2. Transform values, normalize types, and separate valid from invalid records.
+3. Load the results into separate JSON files with `json.dump`.
+
+Keep invalid records for inspection or reprocessing. Use UTF-8 encoding consistently.
+
+### Practice completed
+- Wrote and read a text file.
+- Aggregated product revenue from CSV data.
+- Read employee salary data from JSON and wrote a summary JSON file.
+- Built a CSV-to-JSON ETL flow that separated valid and invalid records.
+
+### Lessons learned
+- CSV fields are strings until explicitly converted.
+- Store converted values in the normalized output.
+- Preserve invalid records so data quality issues can be investigated.
+- Use `with open()` to ensure files are closed safely.
+
+## Lesson 7 — Python Comprehensions and Generator Expressions
+
+Comprehensions provide concise ways to create collections from iterables. Use them when they improve clarity; a regular loop is preferable when the transformation is complex.
+
+### List comprehension
+Create a list, optionally filtering its input:
+
+```python
+squares = [number ** 2 for number in numbers]
+high_records = [record for record in daily_records if record >= 1000]
+doubled_high_records = [
+    record * 2 for record in daily_records if record > 1000
+]
+```
+
+### Dictionary comprehension
+Create key-value mappings from an iterable:
+
+```python
+id_to_name = {
+    employee["id"]: employee["name"]
+    for employee in employees
+}
+```
+
+A filter can be added with an `if` clause.
+
+### Set comprehension
+Create a set of unique values:
+
+```python
+unique_customers = {
+    transaction["customer"] for transaction in transactions
+}
+```
+
+Sets do not guarantee display order.
+
+### Generator expressions
+A generator expression produces values lazily, which is useful when passing values directly to functions such as `sum()`, `min()`, or `max()`:
+
+```python
+total_records = sum(
+    record["records"] for record in daily_records
+)
+```
+
+### Practice completed
+- Created lists with transformations and filters.
+- Built dictionaries mapping employee IDs to names and names to salaries.
+- Extracted unique customers and cities with set comprehensions.
+- Filtered daily records, created date-to-count mappings, and calculated totals with a generator expression.
+
+### Lessons learned
+- Choose the output structure that matches the task: list, dictionary, or set.
+- A set removes duplicates but does not preserve a meaningful order.
+- Generator expressions can avoid building an intermediate list.
+- Prefer readable multi-line comprehensions over overly compressed expressions.
+
 ## Next topics
-- [ ] Comprehensions
 - [ ] Creating and importing custom modules in a multi-file project
-- [ ] File handling (reading and writing files)
-- [ ] CSV and JSON file processing
-- [ ] Virtual environments and basic testing
+- [ ] Virtual environments
+- [ ] Basic testing with pytest
