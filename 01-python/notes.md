@@ -10,9 +10,9 @@ This file contains concise notes from completed lessons. Examples use generic da
 - [x] For and while loops
 - [x] Lists, tuples, sets, and dictionaries
 - [x] Nested data structures and JSON basics
-- [ ] Functions
-- [ ] Modules and packages
-- [ ] Exceptions and file handling
+- [x] Functions
+- [x] Modules and packages
+- [x] Exceptions and file handling
 - [ ] Virtual environments and testing
 
 ---
@@ -387,9 +387,6 @@ In a real pipeline, Load commonly writes to a database, warehouse, or object sto
 ## Next topics
 
 - [ ] Exception handling
-- [ ] Reading and writing files
-- [ ] Reading and writing files
-- [ ] CSV and JSON file processing
 
 
 ## Lesson 5 — Modules, Packages, and Exceptions
