@@ -389,11 +389,6 @@ In a real pipeline, Load commonly writes to a database, warehouse, or object sto
 - Keep ETL stages distinct: Load should consume transformed data rather than repeat the transformation.
 - Pass data through function parameters instead of relying unnecessarily on global variables.
 
-## Next topics
-
-- [ ] Exception handling
-
-
 ## Lesson 5 — Modules, Packages, and Exceptions
 
 ### Modules
